@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSync - Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h2>CareSync</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fa-solid fa-user-injured"></i> Patients</a></li>
+                    <li><a href="#"><i class="fa-solid fa-user-doctor"></i> Doctors</a></li>
+                    <li><a href="#"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                    <li><a href="#"><i class="fa-solid fa-bed"></i> Bed Allotment</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search patients, doctors...">
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell notification"></i>
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=100" alt="Admin Profile">
+                    <div class="admin-info">
+                        <h4>Dr. Fahim</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon patient-icon">
+                        <i class="fa-solid fa-hospital-user"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="total-patients">128</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon staff-icon">
+                        <i class="fa-solid fa-user-nurse"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>42</h3>
+                        <p>Staff Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bed-icon">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="available-beds">18</h3>
+                        <p>Available Beds</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="card form-card">
+                    <h3><i class="fa-solid fa-user-plus"></i> Patient Admission</h3>
+                    <form id="patient-form">
+                        <div class="input-group">
+                            <label for="pName">Patient Name</label>
+                            <input type="text" id="pName" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label for="pAge">Age</label>
+                            <input type="number" id="pAge" required placeholder="35">
+                        </div>
+                        <div class="input-group">
+                            <label for="pGender">Gender</label>
+                            <select id="pGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="pDepartment">Department</label>
+                            <select id="pDepartment">
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="ICU">ICU</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Admit Patient</button>
+                    </form>
+                </div>
+
+                <div class="card table-card">
+                    <h3><i class="fa-solid fa-list"></i> Admitted Patients</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patient-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
